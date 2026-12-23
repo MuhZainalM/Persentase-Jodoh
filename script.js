@@ -1,7 +1,6 @@
 const nameAInput = document.getElementById('nameA');
 const nameBInput = document.getElementById('nameB');
 const checkBtn = document.getElementById('checkBtn');
-const retryBtn = document.getElementById('retryBtn');
 const resultBox = document.getElementById('resultBox');
 const pairLabel = document.getElementById('pairLabel');
 const percentageEl = document.getElementById('percentage');
@@ -11,11 +10,10 @@ const messageEl = document.getElementById('message');
 let animationTimer;
 
 function getMessage(score) {
-  if (score >= 85) return 'Wah, cocok banget! Langsung gas aja ini mah.';
-  if (score >= 65) return 'Lumayan serasi, tinggal dijaga komunikasinya.';
-  if (score >= 40) return 'Masih ada peluang, butuh usaha ekstra dikit.';
-  if (score >= 20) return 'Hmm agak tipis sih, tapi namanya juga nasib.';
-  return 'Waduh, coba pencet ulang aja biar hasilnya naik!';
+  if (score <= 25) return '0% – 25%: Enggak cocok.';
+  if (score <= 50) return '26% – 50%: Lumayan cocok, tapi masih butuh usaha.';
+  if (score <= 75) return '51% – 75%: Cocok banget, tinggal dijaga komunikasinya.';
+  return '76% – 100%: Jodoh nih, langsung gas!';
 }
 
 function calculateLove() {
@@ -33,7 +31,6 @@ function calculateLove() {
   pairLabel.textContent = `${nameA} ♥ ${nameB}`;
   resultBox.classList.remove('hidden');
 
-  // Reset bar sebelum animasi jalan
   progressFill.style.width = '0%';
   messageEl.textContent = 'Menghitung...';
 
@@ -54,4 +51,3 @@ function calculateLove() {
 }
 
 checkBtn.addEventListener('click', calculateLove);
-retryBtn.addEventListener('click', calculateLove);
